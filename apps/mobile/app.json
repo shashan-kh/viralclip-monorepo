@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "ViralClip",
+    "slug": "viralclip-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"]
+  }
+}

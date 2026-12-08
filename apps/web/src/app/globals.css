@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #070512;
+    background-image:
+      radial-gradient(ellipse 75% 50% at 15% 20%, rgba(124, 58, 237, 0.32), transparent),
+      radial-gradient(ellipse 70% 50% at 88% 25%, rgba(168, 85, 247, 0.28), transparent),
+      radial-gradient(ellipse 65% 45% at 50% 100%, rgba(88, 28, 135, 0.25), transparent);
+    color: #f4f4f5;
+  }
+}
