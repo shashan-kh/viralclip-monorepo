@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClipItem, JobResponse, LayoutMode } from "@shared/types";
@@ -9,8 +9,8 @@ const PRESETS = ["Gaming", "Podcast", "Tech", "Finance", "Others"];
 
 const LANGUAGES: { code: "en" | "kn" | "hi"; label: string }[] = [
   { code: "en", label: "English" },
-  { code: "kn", label: "Kannada (ಕನ್ನಡ)" },
-  { code: "hi", label: "Hindi (हिन्दी)" },
+  { code: "kn", label: "Kannada (à²•à²¨à³à²¨à²¡)" },
+  { code: "hi", label: "Hindi (à¤¹à¤¿à¤¨à¥à¤¦à¥€)" },
 ];
 
 function formatDuration(sec: number): string {
@@ -99,7 +99,7 @@ function ClipTile({
     >
       <video
         ref={videoRef}
-        src={`${API_BASE}${clip.video_url}?v=${encodeURIComponent(job.created_at)}`}
+        src={`${API_BASE}${clip.video_url}?v=${encodeURIComponent(clip.file)}`}
         playsInline
         preload="metadata"
         onEnded={() => setPlaying(false)}
@@ -351,7 +351,7 @@ export default function HomePage() {
                       {item.source_title || item.source_url || "Untitled Video"}
                     </p>
                     <p className="mt-1 text-xs text-zinc-400">
-                      {item.clips.length} clips · {item.status}
+                      {item.clips.length} clips Â· {item.status}
                     </p>
                   </button>
                 ))}
@@ -440,7 +440,7 @@ export default function HomePage() {
                 {/* Left Column: Suggested Presets + Generate CTA */}
                 <div className="flex flex-col justify-between gap-5 lg:col-span-5">
                   <div>
-                    <p className="mb-2.5 text-xs font-medium text-zinc-200">✨ Suggested Presets:</p>
+                    <p className="mb-2.5 text-xs font-medium text-zinc-200">âœ¨ Suggested Presets:</p>
                     <div className="flex flex-wrap gap-2">
                       {PRESETS.map((p) => (
                         <button
@@ -472,9 +472,9 @@ export default function HomePage() {
                     disabled={submitting}
                     className="inline-flex w-fit items-center gap-2.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 px-6 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(217,70,239,0.45)] transition hover:brightness-110 disabled:opacity-50"
                   >
-                    <span>✨</span>
+                    <span>âœ¨</span>
                     <span>{submitting ? "Starting..." : "Generate Ranked Clips"}</span>
-                    <span className="text-xs">▷</span>
+                    <span className="text-xs">â–·</span>
                   </button>
                 </div>
 
@@ -504,7 +504,7 @@ export default function HomePage() {
                       className="flex w-full items-center justify-between rounded-xl border border-purple-400/50 bg-[#19152c] px-3 py-2 text-xs font-medium text-white shadow-inner"
                     >
                       <span>{selectedLangObj.label}</span>
-                      <span className="text-zinc-400">▾</span>
+                      <span className="text-zinc-400">â–¾</span>
                     </button>
 
                     {langMenuOpen && (
@@ -524,7 +524,7 @@ export default function HomePage() {
                             }`}
                           >
                             <span className="w-3 text-[11px]">
-                              {language === lang.code ? "✓" : ""}
+                              {language === lang.code ? "âœ“" : ""}
                             </span>
                             <span>{lang.label}</span>
                           </button>
@@ -610,7 +610,7 @@ export default function HomePage() {
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-purple-500 border-t-transparent" />
                 ) : job.status === "completed" ? (
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-xs font-bold text-black">
-                    ✓
+                    âœ“
                   </span>
                 ) : (
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-rose-500 text-xs font-bold text-white">
@@ -672,7 +672,7 @@ export default function HomePage() {
                       {/* Full-bleed 9:16 Video Block */}
                       <div className="relative mb-3.5 overflow-hidden rounded-xl bg-black">
                         <video
-                          src={`${API_BASE}${clip.video_url}?v=${encodeURIComponent(job.created_at)}`}
+                          src={`${API_BASE}${clip.video_url}?v=${encodeURIComponent(clip.file)}`}
                           controls
                           playsInline
                           preload="metadata"
@@ -726,7 +726,7 @@ export default function HomePage() {
                           download={clip.file}
                           className="flex-1 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 py-2 text-center text-xs font-semibold text-white transition hover:brightness-110"
                         >
-                          ↓ Download MP4
+                          â†“ Download MP4
                         </a>
                       </div>
                     </article>
