@@ -24,7 +24,29 @@ def ytdlp_args(url, cookies=None):
                 break
     if cookies:
         args += ["--cookies-from-browser", cookies]
+    else:
+        jar = _server_cookie_file()
+        if jar:
+            args += ["--cookies", str(jar)]
     return args
+
+
+def _server_cookie_file():
+    """On a server there is no browser to read cookies from. If the YTDLP_COOKIES
+    secret holds a Netscape cookies.txt export, write it to a private file for yt-dlp."""
+    import os
+    import tempfile
+    text = os.environ.get("YTDLP_COOKIES", "").strip()
+    if not text:
+        return None
+    jar = Path(tempfile.gettempdir()) / "ytdlp_cookies.txt"
+    if not jar.exists():
+        jar.write_text(text.replace("\\n", "\n") + "\n", encoding="utf-8")
+        try:
+            jar.chmod(0o600)
+        except OSError:
+            pass
+    return jar
 
 
 def friendly(exc, url):
@@ -35,8 +57,9 @@ def friendly(exc, url):
     # age-restriction check below would otherwise misreport.
     if "not a bot" in low:
         return Problem("YouTube is blocking downloads from this server (\"confirm you're not a "
-                       "bot\"). This is common on cloud hosts. Upload the video file instead, "
-                       "or run again with --cookies chrome from a signed-in browser.")
+                       "bot\"). This is common on cloud hosts. Upload the video file instead. "
+                       "(Server owner: add a YTDLP_COOKIES secret with exported YouTube "
+                       "cookies. Command line: run again with --cookies chrome.)")
     if "confirm your age" in low or "sign in to confirm" in low or "age-restricted" in low:
         return Problem("YouTube needs a login for this video (age-restricted). Run again with "
                        "--cookies chrome (or the browser you are signed in with).")
