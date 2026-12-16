@@ -183,8 +183,11 @@ export default function HomePage() {
     async function ping() {
       try {
         const res = await fetch(`${API_BASE}/health`);
-        if (alive) setApiOnline(res.ok);
-        if (res.ok) fetchHistory();
+        // A paused or sleeping host answers with its own HTML page (status 2xx),
+        // so only a real {"ok": true} JSON reply counts as online.
+        const ok = res.ok && (await res.json().catch(() => null))?.ok === true;
+        if (alive) setApiOnline(ok);
+        if (ok) fetchHistory();
       } catch {
         if (alive) setApiOnline(false);
       }
@@ -266,8 +269,19 @@ export default function HomePage() {
           }),
         });
       }
-      if (!res.ok) throw new Error(await res.text());
-      const created: JobResponse = await res.json();
+      const body = await res.text();
+      let created: JobResponse;
+      try {
+        created = JSON.parse(body);
+      } catch {
+        throw new Error(
+          "The clip engine is not responding (it may be paused or starting up). Try again in a minute."
+        );
+      }
+      if (!res.ok) {
+        const detail = (created as unknown as { detail?: unknown }).detail;
+        throw new Error(typeof detail === "string" ? detail : "The clip engine rejected this request.");
+      }
       setJob(created);
       setNavTab("dashboard");
       fetchHistory();
