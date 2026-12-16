@@ -649,7 +649,9 @@ export default function HomePage() {
                 </span>
                 <div className="h-2 w-32 overflow-hidden rounded-full bg-white/[0.08]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-500 transition-all duration-500"
+                    className={`h-full rounded-full transition-all duration-500 ${
+                      job.status === "failed" ? "bg-rose-500" : "bg-gradient-to-r from-purple-500 to-fuchsia-500"
+                    }`}
                     style={{ width: `${job.progress}%` }}
                   />
                 </div>
