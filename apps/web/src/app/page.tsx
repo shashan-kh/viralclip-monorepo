@@ -660,7 +660,19 @@ export default function HomePage() {
 
             {job.status === "failed" && (
               <div className="rounded-xl border border-rose-500/40 bg-rose-950/30 p-3.5 text-xs text-rose-300">
-                {job.error}
+                <p>{job.error}</p>
+                {job.error?.includes("YouTube") && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode("upload");
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="mt-3 rounded-lg bg-gradient-to-r from-purple-600 to-fuchsia-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:brightness-110"
+                  >
+                    Upload the video file instead
+                  </button>
+                )}
               </div>
             )}
 

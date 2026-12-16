@@ -56,10 +56,14 @@ def friendly(exc, url):
     # Checked first: YouTube's bot wall also starts "Sign in to confirm", which the
     # age-restriction check below would otherwise misreport.
     if "not a bot" in low:
-        return Problem("YouTube is blocking downloads from this server (\"confirm you're not a "
-                       "bot\"). This is common on cloud hosts. Upload the video file instead. "
-                       "(Server owner: add a YTDLP_COOKIES secret with exported YouTube "
-                       "cookies. Command line: run again with --cookies chrome.)")
+        import os
+        if os.environ.get("YTDLP_COOKIES", "").strip():
+            return Problem("YouTube blocked this server even with the YTDLP_COOKIES cookies "
+                           "set (\"confirm you're not a bot\"). They may be expired or the "
+                           "account flagged: export fresh cookies, or upload the video file.")
+        return Problem("YouTube blocked this server (\"confirm you're not a bot\"), and no "
+                       "YouTube cookies are set on it. Upload the video file instead, or add "
+                       "a YTDLP_COOKIES secret on the server. (Command line: --cookies chrome.)")
     if "confirm your age" in low or "sign in to confirm" in low or "age-restricted" in low:
         return Problem("YouTube needs a login for this video (age-restricted). Run again with "
                        "--cookies chrome (or the browser you are signed in with).")
