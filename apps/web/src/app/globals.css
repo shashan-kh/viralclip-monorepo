@@ -12,3 +12,26 @@
     color: #f4f4f5;
   }
 }
+
+/* Scale the studio up on wider screens so it fills the window instead of
+   sitting small in the middle. zoom reflows layout, so nothing overflows. */
+@layer utilities {
+  .fit-screen {
+    zoom: 1;
+  }
+  @media (min-width: 1280px) {
+    .fit-screen { zoom: 1.1; }
+  }
+  @media (min-width: 1440px) {
+    .fit-screen { zoom: 1.2; }
+  }
+  @media (min-width: 1680px) {
+    .fit-screen { zoom: 1.3; }
+  }
+  @media (min-width: 1920px) {
+    .fit-screen { zoom: 1.4; }
+  }
+  @media (min-width: 2560px) {
+    .fit-screen { zoom: 1.75; }
+  }
+}

@@ -292,7 +292,7 @@ export default function HomePage() {
     <div className="min-h-screen">
       {/* Top Navbar */}
       <header className="border-b border-white/[0.08] bg-[#0a0718]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+        <div className="fit-screen mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
           <div className="flex items-center gap-3.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-fuchsia-600 shadow-lg shadow-purple-500/40">
               <svg width={18} height={18} className="text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -341,7 +341,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-9">
+      <main className="fit-screen mx-auto max-w-6xl px-6 py-9">
         {navTab === "library" ? (
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-white">Clips Library</h2>
