@@ -9,7 +9,10 @@ from fastapi.staticfiles import StaticFiles
 from .schemas import CreateJobRequest, JobResponse, LayoutMode
 from .worker import CLIPS_SERVE_DIR, enqueue_upload_job, enqueue_url_job, get_job, list_jobs
 
+from sc import warp
+
 CLIPS_SERVE_DIR.mkdir(parents=True, exist_ok=True)
+warp.start()  # free Cloudflare WARP proxy for YouTube on cloud hosts (see sc/warp.py)
 
 app = FastAPI(title="ViralClip API", version="0.1.0")
 

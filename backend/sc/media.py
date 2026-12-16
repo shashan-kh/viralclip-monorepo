@@ -22,6 +22,12 @@ def ytdlp_args(url, cookies=None):
             if path:
                 args += ["--js-runtimes", f"{runtime}:{path}"]
                 break
+    if youtube:
+        import os
+        from . import warp
+        proxy = os.environ.get("YTDLP_PROXY", "").strip() or warp.proxy_url()
+        if proxy:
+            args += ["--proxy", proxy]
     if cookies:
         args += ["--cookies-from-browser", cookies]
     else:
