@@ -179,11 +179,17 @@ def _process_local_video(job_id: str, video_path: Path, params: dict):
         "local_video": str(video_path),
     }
     made = []
+    errors = []
     for i, pick in enumerate(picks, 1):
         try:
             made.append(produce.make(i, pick, ctx, cfg, memory))
-        except Exception:
-            continue
+        except Exception as exc:  # noqa: BLE001 - one bad clip must not stop the rest
+            errors.append(f"clip {i}: {exc}")
+            print(f"[job {job_id}] clip {i} failed: {exc}", flush=True)
+
+    if not made:
+        reason = errors[0] if errors else "no moments were picked from this video"
+        raise RuntimeError(f"no clips could be made ({reason})"[:600])
 
     ranked = _rank_and_publish(job_id, made, outdir)
     update_job(job_id, status="completed", stage="completed", progress=100, clips=ranked)

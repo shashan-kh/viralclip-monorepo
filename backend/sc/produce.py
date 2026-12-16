@@ -215,8 +215,12 @@ def make(index, pick, ctx, cfg, memory):
         f"{int(start // 3600)}:{int(start // 60 % 60):02d}:{int(start % 60):02d})", "step")
     clips_dir = ctx["work"] / "clips"
     clips_dir.mkdir(exist_ok=True)
-    part = media.video_slice(ctx["url"], ctx["args"], start - PAD, end + PAD,
-                             clips_dir / f"{name}.src.mp4", cfg["video_height"])
+    if ctx.get("local_video"):
+        part = media.local_slice(ctx["local_video"], start - PAD, end + PAD,
+                                 clips_dir / f"{name}.src.mp4", cfg["video_height"])
+    else:
+        part = media.video_slice(ctx["url"], ctx["args"], start - PAD, end + PAD,
+                                 clips_dir / f"{name}.src.mp4", cfg["video_height"])
     info = probe(part)
     if not info["width"]:
         raise Problem("the downloaded video has no picture")

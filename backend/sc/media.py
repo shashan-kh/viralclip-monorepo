@@ -90,6 +90,20 @@ def audio(url, args, work, live=False):
     return have[0]
 
 
+def local_slice(path, start, end, dest: Path, max_height):
+    """Only [start, end] seconds of a video file already on disk, as an mp4 (no yt-dlp)."""
+    if dest.exists() and dest.stat().st_size > 50_000:
+        return dest
+    start = max(0.0, start)
+    run(["ffmpeg", "-y", "-v", "error", "-nostdin", "-ss", f"{start:.3f}", "-i", str(path),
+         "-t", f"{max(0.1, end - start):.3f}", "-map", "0:v:0", "-map", "0:a:0?",
+         "-vf", f"scale=-2:'min({max_height},ih)'", "-c:v", "libx264", "-preset", "ultrafast",
+         "-crf", "16", "-c:a", "aac", "-b:a", "192k", str(dest)], timeout=1800)
+    if not dest.exists() or dest.stat().st_size == 0:
+        raise Problem(f"could not cut {start:.0f}-{end:.0f}s from the uploaded video")
+    return dest
+
+
 def video_slice(url, args, start, end, dest: Path, max_height):
     """Only [start, end] seconds of the video, as an mp4."""
     if dest.exists() and dest.stat().st_size > 50_000:
