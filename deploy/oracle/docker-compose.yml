@@ -1,0 +1,28 @@
+# Production stack for one small VM (e.g. Oracle Cloud Always Free Arm).
+# Run from this folder:  docker compose up -d --build
+services:
+  backend:
+    build: ../../backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - WORKER_CONCURRENCY=${WORKER_CONCURRENCY:-1}
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "8000"
+
+  # HTTPS in front of the backend. Gets a free Let's Encrypt certificate for
+  # DOMAIN automatically (needs ports 80 and 443 open on the VM).
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+    depends_on:
+      - backend

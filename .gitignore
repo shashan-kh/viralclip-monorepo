@@ -5,3 +5,5 @@ node_modules/
 .next/
 backend/data/
 .env
+deploy/oracle/data/
+deploy/oracle/caddy-data/
