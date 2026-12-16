@@ -51,7 +51,12 @@ if [ ! -f .env ]; then
   if [ -n "$ip" ]; then
     sed -i "s/^DOMAIN=.*/DOMAIN=${ip//./-}.sslip.io/" .env
   fi
-  read -rsp "Paste your Gemini API key (input hidden, Enter to skip): " key; echo
+  key=""
+  if [ -t 0 ]; then
+    read -rsp "Paste your Gemini API key (input hidden, Enter to skip): " key; echo
+  else
+    echo "No terminal: skipping the Gemini key. Add it to $STACK_DIR/.env later."
+  fi
   if [ -n "$key" ]; then
     sed -i "s|^GEMINI_API_KEY=.*|GEMINI_API_KEY=${key}|" .env
   fi
